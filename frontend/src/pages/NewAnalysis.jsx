@@ -83,7 +83,23 @@ const NewAnalysis = () => {
 
       navigate(`/analyses/${created.id}`);
     } catch (err) {
-      setError(err.response?.data?.detail || 'Failed to initiate job search. Please try again.');
+      const detail = err.response?.data?.detail;
+
+      let errorMessage = 'Failed to initiate job search. Please try again.';
+
+      if (typeof detail === 'string') {
+        errorMessage = detail;
+      } else if (Array.isArray(detail)) {
+        errorMessage = detail
+          .map((item) => item.msg || 'Invalid input')
+          .join(', ');
+      } else if (detail && typeof detail === 'object') {
+        errorMessage = detail.msg || errorMessage;
+      } else if (!err.response) {
+        errorMessage = 'Unable to connect to the server. Please try again.';
+      }
+
+      setError(errorMessage);
       setSubmitting(false);
       setProgressStep('');
     }
