@@ -1,0 +1,35 @@
+name : Backend CI
+
+on:
+  push:
+   
+  pull_request:
+
+jobs:
+  backend-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      # Step 1: Get project source code
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      # Step 2: Configure Python
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+          cache: 'pip'
+          cache-dependency-path: backend/requirements.txt
+
+      # Step 3: Install dependencies
+      - name: Install Dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+        working-directory: backend
+
+      # Step 4: Run backend tests
+      - name: Run Backend Tests
+        run: python -m pytest -v
+        working-directory: backend
