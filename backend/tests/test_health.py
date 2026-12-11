@@ -20,7 +20,7 @@ def test_health_check_healthy(client):
     assert data["status"] == "healthy"
     assert data["database"] == "connected"
     assert "timestamp" in data
-    assert data["environment"] == "development"
+    assert data["environment"] == "testing"
 
 
 def test_database_connection_check(db_session):
