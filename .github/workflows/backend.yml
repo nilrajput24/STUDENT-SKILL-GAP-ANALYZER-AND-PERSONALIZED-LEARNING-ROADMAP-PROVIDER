@@ -9,6 +9,10 @@ jobs:
   backend-test:
     runs-on: ubuntu-latest
 
+    env:
+      DATABASE_URL: sqlite:///./ci_test.db
+      ENVIRONMENT: testing
+
     steps:
       # Step 1: Get project source code
       - name: Checkout Code
